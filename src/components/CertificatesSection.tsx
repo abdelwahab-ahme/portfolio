@@ -1,7 +1,7 @@
 import {
   ArrowUpRight,
   Award,
-  Pencil,
+  // Pencil,
   Plus,
   Trash2,
   Upload,
@@ -591,7 +591,7 @@ export function CertificatesSection({
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <button
+                {/* <button
                   type="button"
                   onClick={() => openEdit(lightboxCert)}
                   className="inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold"
@@ -602,7 +602,7 @@ export function CertificatesSection({
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>{lang === 'ar' ? 'تعديل' : 'Edit'}</span>
-                </button>
+                </button> */}
               </div>
             </div>
           </div>
