@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdelwahab Hagag — Portfolio</title>
+    <meta name="description" content="Personal cyber noir portfolio of Abdelwahab Hagag covering cybersecurity, artificial intelligence, full-stack web engineering, Flutter mobile apps, CS lecturing, hardware maintenance, entrepreneurship, and writing." />
+    <meta property="og:title" content="Abdelwahab Hagag — Portfolio" />
+    <meta property="og:description" content="Personal cyber noir portfolio of Abdelwahab Hagag covering cybersecurity, artificial intelligence, full-stack web engineering, Flutter mobile apps, CS lecturing, hardware maintenance, entrepreneurship, and writing." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('AG_portfolio_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var lang = localStorage.getItem('AG_portfolio_lang');
+          if (lang === 'ar') {
+            root.setAttribute('dir', 'rtl');
+            root.setAttribute('lang', 'ar');
+          } else {
+            root.setAttribute('dir', 'ltr');
+            root.setAttribute('lang', 'en');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
