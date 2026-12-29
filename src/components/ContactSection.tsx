@@ -1,33 +1,28 @@
+
 import {
   ArrowUpRight,
   Check,
   Copy,
   Mail,
-  Pencil,
   Send,
 } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { UI_COPY } from '../data/defaults';
 import { ContactProfile, Language } from '../types/portfolio';
-import { isSafeDisplayUrl, sanitizeExternalUrl } from '../utils/storage';
-import { PortfolioModal } from './PortfolioModal';
+import { isSafeDisplayUrl } from '../utils/storage';
 import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
   lang: Language;
   contact: ContactProfile;
-  onSaveContact: (next: ContactProfile) => void;
 }
 
 export function ContactSection({
   lang,
   contact,
-  onSaveContact,
 }: ContactSectionProps) {
   const copy = UI_COPY[lang].contact;
   const [copied, setCopied] = useState(false);
-  const [editOpen, setEditOpen] = useState(false);
-  const [draft, setDraft] = useState<ContactProfile>(contact);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -44,46 +39,40 @@ export function ContactSection({
     }
   };
 
-  const handleOpenEdit = () => {
-    setDraft(contact);
-    setEditOpen(true);
-  };
-
-  const handleSaveDraft = (e: FormEvent) => {
-    e.preventDefault();
-    onSaveContact({
-      ...draft,
-      email: draft.email.trim() || contact.email,
-      phone: draft.phone.trim(),
-      githubUrl: sanitizeExternalUrl(draft.githubUrl),
-      linkedinUrl: sanitizeExternalUrl(draft.linkedinUrl),
-      xUrl: sanitizeExternalUrl(draft.xUrl),
-      websiteUrl: sanitizeExternalUrl(draft.websiteUrl),
-    });
-    setEditOpen(false);
-  };
-
   const handleCompose = (e: FormEvent) => {
     e.preventDefault();
+
     const mailSubject = encodeURIComponent(
-      subject.trim() || `Portfolio Inquiry from ${senderName.trim() || 'Visitor'}`
+      subject.trim() ||
+        `Portfolio Inquiry from ${senderName.trim() || 'Visitor'}`
     );
+
     const mailBody = encodeURIComponent(
-      `${message.trim()}\n\n—\n${senderName.trim()}${senderEmail.trim() ? ` (${senderEmail.trim()})` : ''}`
+      `${message.trim()}\n\n—\n${senderName.trim()}${
+        senderEmail.trim() ? ` (${senderEmail.trim()})` : ''
+      }`
     );
+
     const anchor = document.createElement('a');
-    anchor.href = `mailto:${encodeURIComponent(contact.email)}?subject=${mailSubject}&body=${mailBody}`;
+    anchor.href = `mailto:${encodeURIComponent(
+      contact.email
+    )}?subject=${mailSubject}&body=${mailBody}`;
+
     anchor.click();
+
     setSentNotice(true);
     setTimeout(() => setSentNotice(false), 4000);
   };
 
   const socialChannels = [
-    // { label: 'GitHub', url: contact.githubUrl },
+    { label: 'GitHub', url: contact.githubUrl },
     { label: 'LinkedIn', url: contact.linkedinUrl },
     { label: 'X / Twitter', url: contact.xUrl },
-    { label: 'Facebook', url: contact.websiteUrl },
-  ];
+    { label: 'Website', url: contact.websiteUrl },
+  ].filter(
+    (channel) =>
+      channel.url && isSafeDisplayUrl(channel.url)
+  );
 
   return (
     <section
@@ -100,12 +89,14 @@ export function ContactSection({
             >
               {copy.index}
             </p>
+
             <h2
               className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl"
               style={{ color: 'var(--text-primary)' }}
             >
               {copy.title}
             </h2>
+
             <p
               className="mt-4 text-sm leading-relaxed sm:text-base"
               style={{ color: 'var(--text-secondary)' }}
@@ -119,18 +110,26 @@ export function ContactSection({
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
+                  <p
+                    className="text-xs font-medium"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
                     {copy.directLabel}
                   </p>
+
                   <a
                     href={`mailto:${contact.email}`}
                     className="mt-1 flex items-center gap-2 text-sm font-semibold break-all hover:opacity-80"
                     style={{ color: 'var(--text-primary)' }}
                   >
-                    <Mail className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-primary)' }} />
+                    <Mail
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: 'var(--accent-primary)' }}
+                    />
                     <span>{contact.email}</span>
                   </a>
                 </div>
+
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -155,18 +154,26 @@ export function ContactSection({
               </div>
 
               {contact.phone && (
-                <p className="font-mono-tabular text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <p
+                  className="font-mono-tabular text-sm"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   {contact.phone}
                 </p>
               )}
 
-              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                {lang === 'ar' ? contact.locationAr : contact.locationEn}
+              <p
+                className="text-xs"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {lang === 'ar'
+                  ? contact.locationAr
+                  : contact.locationEn}
               </p>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                {socialChannels.map((ch) =>
-                  ch.url && isSafeDisplayUrl(ch.url) ? (
+              {socialChannels.length > 0 && (
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  {socialChannels.map((ch) => (
                     <a
                       key={ch.label}
                       href={ch.url}
@@ -181,33 +188,9 @@ export function ContactSection({
                       <span>{ch.label}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                  ) : (
-                    <button
-                      key={ch.label}
-                      type="button"
-                      onClick={handleOpenEdit}
-                      className="flex items-center justify-between rounded-lg border border-dashed px-3.5 py-2.5 text-xs font-medium transition-colors hover:border-[var(--accent-primary)]"
-                      style={{
-                        borderColor: 'var(--border-hairline)',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
-                      <span>{ch.label}</span>
-                      <Pencil className="h-3 w-3 opacity-70" />
-                    </button>
-                  )
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleOpenEdit}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80"
-                style={{ color: 'var(--accent-primary)' }}
-              >
-                <Pencil className="h-3.5 w-3.5" />
-                <span>{copy.editLinks}</span>
-              </button>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
 
@@ -218,8 +201,12 @@ export function ContactSection({
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                <label
+                  className="block text-xs font-medium"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   {copy.formName}
+
                   <input
                     type="text"
                     required
@@ -232,8 +219,13 @@ export function ContactSection({
                     }}
                   />
                 </label>
-                <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+
+                <label
+                  className="block text-xs font-medium"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
                   {copy.formEmail}
+
                   <input
                     type="email"
                     required
@@ -248,8 +240,12 @@ export function ContactSection({
                 </label>
               </div>
 
-              <label className="mt-4 block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+              <label
+                className="mt-4 block text-xs font-medium"
+                style={{ color: 'var(--text-secondary)' }}
+              >
                 {copy.formSubject}
+
                 <input
                   type="text"
                   value={subject}
@@ -262,8 +258,12 @@ export function ContactSection({
                 />
               </label>
 
-              <label className="mt-4 block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+              <label
+                className="mt-4 block text-xs font-medium"
+                style={{ color: 'var(--text-secondary)' }}
+              >
                 {copy.formMessage}
+
                 <textarea
                   rows={5}
                   required
@@ -289,8 +289,12 @@ export function ContactSection({
                   <Send className="h-4 w-4" />
                   <span>{copy.sendBtn}</span>
                 </button>
+
                 {sentNotice && (
-                  <p className="text-xs font-medium" style={{ color: 'var(--accent-primary)' }}>
+                  <p
+                    className="text-xs font-medium"
+                    style={{ color: 'var(--accent-primary)' }}
+                  >
                     {copy.sentNote}
                   </p>
                 )}
@@ -299,103 +303,6 @@ export function ContactSection({
           </Reveal>
         </div>
       </div>
-
-      {/* Edit Contact Links Modal */}
-      <PortfolioModal
-        open={editOpen}
-        onClose={() => setEditOpen(false)}
-        title={copy.editLinks}
-        size="md"
-      >
-        <form onSubmit={handleSaveDraft} className="space-y-4">
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            Email
-            <input
-              type="email"
-              required
-              value={draft.email}
-              onChange={(e) => setDraft((p) => ({ ...p, email: e.target.value }))}
-              className="mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            Phone / WhatsApp
-            <input
-              type="text"
-              value={draft.phone}
-              onChange={(e) => setDraft((p) => ({ ...p, phone: e.target.value }))}
-              placeholder="+20 ..."
-              className="font-mono-tabular mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            GitHub URL
-            <input
-              type="text"
-              value={draft.githubUrl}
-              onChange={(e) => setDraft((p) => ({ ...p, githubUrl: e.target.value }))}
-              placeholder="https://github.com/..."
-              className="mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            LinkedIn URL
-            <input
-              type="text"
-              value={draft.linkedinUrl}
-              onChange={(e) => setDraft((p) => ({ ...p, linkedinUrl: e.target.value }))}
-              placeholder="https://linkedin.com/in/..."
-              className="mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            X / Twitter URL
-            <input
-              type="text"
-              value={draft.xUrl}
-              onChange={(e) => setDraft((p) => ({ ...p, xUrl: e.target.value }))}
-              placeholder="https://x.com/..."
-              className="mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <label className="block text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-            Personal Website
-            <input
-              type="text"
-              value={draft.websiteUrl}
-              onChange={(e) => setDraft((p) => ({ ...p, websiteUrl: e.target.value }))}
-              placeholder="https://..."
-              className="mt-1.5 w-full rounded-lg border bg-transparent px-3.5 py-2.5 text-sm outline-none focus:border-[var(--accent-primary)]"
-              style={{ borderColor: 'var(--border-strong)', color: 'var(--text-primary)' }}
-            />
-          </label>
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setEditOpen(false)}
-              className="rounded-lg border px-4 py-2 text-xs font-semibold"
-              style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}
-            >
-              {lang === 'ar' ? 'إلغاء' : 'Cancel'}
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg px-5 py-2 text-xs font-semibold"
-              style={{
-                backgroundColor: 'var(--accent-primary)',
-                color: 'var(--accent-contrast)',
-              }}
-            >
-              {lang === 'ar' ? 'حفظ' : 'Save'}
-            </button>
-          </div>
-        </form> 
-      </PortfolioModal>
     </section>
   );
 }

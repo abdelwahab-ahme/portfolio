@@ -2,13 +2,11 @@ import { CertificateItem, ContactProfile, ProjectItem } from '../types/portfolio
 import abdo from "../assets/images/abdo.png";
 export const COVER_IMAGES: Record<Exclude<NonNullable<ProjectItem['coverPreset']>, 'obsidian'>, string> = {
   cyber: '/src/assets/images/project_cybersecurity_noir_1798228275562.jpg',
-  ai: '/src/assets/images/project_ai_systems_1798228275367.jpg',
-  mobile: '/src/assets/images/project_mobile_flutter_1798228276476.jpg',
-  hardware: '/src/assets/images/project_hardware_lab_1798228274987.jpg',
-  
+  ai: '/images/project-4.jpg',
+  mobile: '/images/project-2.jpg',
+  hardware: '/images/project-6.jpg',
 };
 
-export const HERO_VISUAL_IMAGE = '/src/assets/images/project_ai_systems_1798228275367.jpg';
 
 export interface SkillGroup {
   id: string;

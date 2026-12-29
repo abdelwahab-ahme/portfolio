@@ -1,4 +1,4 @@
-import { ArrowDownRight, Languages, Lock, Moon, Plus, ShieldCheck, Sun } from 'lucide-react';
+import { ArrowDownRight, Languages, Lock, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { PointerEvent as ReactPointerEvent, useState } from 'react';
 import { COVER_IMAGES, UI_COPY } from '../data/defaults';
 import { Language, ThemeMode } from '../types/portfolio';
@@ -8,7 +8,7 @@ interface HeroProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onToggleLang: () => void;
-  onQuickAddProject: () => void;
+  
 }
 
 export function Hero({
@@ -16,7 +16,6 @@ export function Hero({
   theme,
   onToggleTheme,
   onToggleLang,
-  onQuickAddProject,
 }: HeroProps) {
   const copy = UI_COPY[lang].hero;
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
