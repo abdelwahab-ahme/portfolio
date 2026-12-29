@@ -79,7 +79,7 @@ export function Footer({ lang }: FooterProps) {
               <img
                 src={abdo}
                 alt="Abdelwahab Hagag"
-                className="h-14 w-auto object-contain transition-transform duration-300 hover:scale-105 sm:h-16"
+                className="h-20 w-auto object-contain transition-transform duration-300 hover:scale-105 sm:h-24"
               />
             </a>
 
